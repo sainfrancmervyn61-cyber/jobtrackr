@@ -1,0 +1,25 @@
+---
+- name: Déploiement de l'application JobTrackr
+  hosts: all
+  become: true
+
+  tasks:
+    - name: S'assurer que Docker est installé et actif
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Arrêter et supprimer l'ancien conteneur s'il existe
+      docker_container:
+        name: jobtrackr-app
+        state: absent
+
+    - name: Lancer le nouveau conteneur JobTrackr
+      docker_container:
+        name: jobtrackr-app
+        image: jobtrackr-api
+        state: started
+        restart_policy: always
+        published_ports:
+          - "3001:3000"
