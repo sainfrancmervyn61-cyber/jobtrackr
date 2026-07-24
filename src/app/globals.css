@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chroma-dark: #050814;
+  --color-chroma-navy: #0A1128;
+  --color-chroma-gold: #D4AF37;
+  --color-chroma-red: #C9182B;
+  --color-chroma-cream: #F8F5EE;
+}
+
+:root {
+  --background: #050814;
+  --foreground: #F8F5EE;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, sans-serif);
+}
